@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import genanki #type: ignore
+import html
 import logging
 from pathlib import Path
 from typing import List, Dict, Optional
@@ -45,15 +46,18 @@ class AnkiGenerator:
             self.notes_skipped += 1
             return False
         
-        # Create the note
+        # Card templates render fields as raw HTML, so escape them here —
+        # otherwise a user-edited field (e.g. the example sentence, which
+        # goes through the review UI) could inject markup/script into the
+        # .apkg they generate for themselves.
         note = genanki.Note(
             model=self.model,
             fields=[
-                kanji.strip(),
-                meaning.strip(),
-                on_yomi.strip() if on_yomi else '',
-                kun_yomi.strip() if kun_yomi else '',
-                example.strip() if example else ''
+                html.escape(kanji.strip()),
+                html.escape(meaning.strip()),
+                html.escape(on_yomi.strip()) if on_yomi else '',
+                html.escape(kun_yomi.strip()) if kun_yomi else '',
+                html.escape(example.strip()) if example else ''
             ]
         )
         

@@ -6,6 +6,7 @@ register_heif_opener()
 
 MAX_EDGE = 1600
 JPEG_QUALITY = 88
+VALID_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.heic', '.heif'}
 
 
 def convert_heic_to_jpeg(heic_path: Path) -> Path:
