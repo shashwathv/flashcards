@@ -10,7 +10,7 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 if current_dir not in sys.path:
     sys.path.append(current_dir)
 
-from internal.image_processing import convert_heic_to_jpeg, prepare_image
+from internal.image_processing import convert_heic_to_jpeg, prepare_image, VALID_IMAGE_EXTENSIONS
 from internal.llm import VisionEnhancer
 from internal.anki import AnkiGenerator
 
@@ -34,8 +34,7 @@ def main(input_paths, output, api_key):
         else:
             expanded_paths.append(path)
 
-    valid_exts = {'.jpg', '.jpeg', '.png', '.heic', '.heif'}
-    source_files = [p for p in expanded_paths if p.suffix.lower() in valid_exts]
+    source_files = [p for p in expanded_paths if p.suffix.lower() in VALID_IMAGE_EXTENSIONS]
 
     if not source_files:
         click.echo("❌ No valid image files found.")
