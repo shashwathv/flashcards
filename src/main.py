@@ -21,7 +21,7 @@ load_dotenv()
 @click.option('--output', '-o', default='output_deck.apkg', help='Output path for the Anki deck file.')
 @click.option('--api-key', envvar='GEMINI_API_KEY', help='Google Gemini API Key.')
 def main(input_paths, output, api_key):
-    """KanGen: Generate Anki Flashcards directly from images using Gemini Vision."""
+    """Kanzen: Generate Anki Flashcards directly from images using Gemini Vision."""
     if not input_paths:
         click.echo("❌ Please provide at least one image path.")
         return

@@ -6,7 +6,7 @@ from middleware.cors import add_cors
 setup_logging()
 
 app = FastAPI(
-    title="KanGen API",
+    title="Kanzen API",
     version="3.1.0",
     description="Turn kanji study sheet images into Anki flashcard decks"
 )

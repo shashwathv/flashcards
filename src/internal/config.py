@@ -2,7 +2,7 @@
 from pathlib import Path
 
 # Anki Deck Configuration
-DECK_NAME = "KanGen Flashcards"
+DECK_NAME = "Kanzen Flashcards"
 MODEL_NAME = "Kanji Model"
 MODEL_ID = 2126758096
 DECK_ID = 1558220604

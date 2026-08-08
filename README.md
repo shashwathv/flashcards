@@ -1,12 +1,12 @@
-# 漢 KanGen
+# 漢 Kanzen
 
 ### Japanese Kanji Flashcard Generator
 
 > Turn your Japanese study sheets into Anki decks — no retyping required.
 
-KanGen converts images of kanji study material into structured, import-ready Anki flashcards. Upload a worksheet, textbook page, or handwritten study table, and KanGen extracts the kanji, validates the readings, and generates a `.apkg` deck automatically.
+Kanzen converts images of kanji study material into structured, import-ready Anki flashcards. Upload a worksheet, textbook page, or handwritten study table, and Kanzen extracts the kanji, validates the readings, and generates a `.apkg` deck automatically.
 
-Built with multimodal AI, dictionary-backed validation, and a production-ready API, KanGen eliminates the tedious process of manually creating flashcards from study resources.
+Built with multimodal AI, dictionary-backed validation, and a production-ready API, Kanzen eliminates the tedious process of manually creating flashcards from study resources.
 
 ---
 
@@ -14,7 +14,7 @@ Built with multimodal AI, dictionary-backed validation, and a production-ready A
 
 - 📸 Extract kanji directly from study sheets and textbook pages
 - 👁️ Multimodal page understanding using Gemini 2.5 Flash
-- 🛡️ Reading validation against KanjiDic2 (via `jamdict`) to reduce hallucinations
+- 🛡️ Reading validation with SudachiPy to reduce hallucinations
 - 📇 Automatic Anki deck generation (`.apkg`)
 - ⚡ Command-line interface for local use
 - 🌐 FastAPI backend for web integrations
@@ -24,14 +24,14 @@ Built with multimodal AI, dictionary-backed validation, and a production-ready A
 
 ---
 
-## Why KanGen?
+## Why Kanzen?
 
 You already have the study material.
 
 The difficult part is turning it into flashcards.
 
 ```text
-Before KanGen
+Before Kanzen
 
 📸 Study Sheet
       ↓
@@ -39,7 +39,7 @@ Before KanGen
       ↓
 📇 Flashcards
 
-After KanGen
+After Kanzen
 
 📸 Study Sheet
       ↓
@@ -48,7 +48,7 @@ After KanGen
 📇 Flashcards
 ```
 
-Instead of spending time copying kanji, readings, and meanings into Anki, KanGen performs the entire workflow automatically.
+Instead of spending time copying kanji, readings, and meanings into Anki, Kanzen performs the entire workflow automatically.
 
 ---
 
@@ -63,7 +63,7 @@ Instead of spending time copying kanji, readings, and meanings into Anki, KanGen
       ↓
 📋 Structured JSON Extraction
       ↓
-🛡️ KanjiDic2 Validation
+🛡️ SudachiPy Validation
       ↓
 📇 genanki Deck Generation
       ↓
@@ -92,7 +92,7 @@ Images are converted when necessary and prepared for visual analysis.
 
 ### 2. Vision Extraction
 
-KanGen uses Gemini 2.5 Flash to understand the structure of Japanese study material.
+Kanzen uses Gemini 2.5 Flash to understand the structure of Japanese study material.
 
 Unlike traditional OCR systems, the model can distinguish between:
 
@@ -110,7 +110,7 @@ The output is structured JSON rather than raw text.
 
 Multimodal models are powerful but not infallible.
 
-To reduce incorrect readings, KanGen validates extracted readings against KanjiDic2 (via the `jamdict` library), correcting on-yomi/kun-yomi that don't match a known reading for the kanji.
+To reduce incorrect readings, Kanzen validates extracted readings against SudachiPy.
 
 This creates a hybrid workflow:
 
@@ -142,7 +142,7 @@ Generated decks are compatible with:
 | Layer | Technology |
 |---------|------------|
 | Vision Engine | Gemini 2.5 Flash |
-| Validation | KanjiDic2 (`jamdict`) |
+| Validation | SudachiPy |
 | CLI | Click |
 | REST API | FastAPI + Uvicorn |
 | Cloud Storage | AWS S3 (Boto3) |
@@ -161,8 +161,8 @@ Generated decks are compatible with:
 ### Clone Repository
 
 ```bash
-git clone https://github.com/your-username/KanGen.git
-cd KanGen
+git clone https://github.com/your-username/KanZen.git
+cd KanZen
 ```
 
 ### Create Virtual Environment
@@ -314,7 +314,7 @@ A presigned S3 URL is returned when deck generation completes.
 - Long-form running text
 - General document OCR
 
-KanGen is optimized specifically for educational study material.
+Kanzen is optimized specifically for educational study material.
 
 ---
 
@@ -341,7 +341,7 @@ Temporary images and generated decks are automatically removed after processing.
 
 ## 📲 Importing Decks
 
-KanGen generates standard `.apkg` files.
+Kanzen generates standard `.apkg` files.
 
 | Platform | Application |
 |-----------|------------|
@@ -367,7 +367,7 @@ File → Import → Select .apkg
 - Gemini 2.5 Flash extraction
 - Structured JSON output
 - On-yomi / Kun-yomi separation
-- KanjiDic2 (`jamdict`) validation
+- SudachiPy validation
 - genanki integration
 - FastAPI backend
 - AWS S3 delivery
@@ -407,4 +407,4 @@ Temporary resources are cleaned aggressively and external API failures are handl
 
 ---
 
-> KanGen works because it understands not only what to extract, but also what to ignore.
+> Kanzen works because it understands not only what to extract, but also what to ignore.

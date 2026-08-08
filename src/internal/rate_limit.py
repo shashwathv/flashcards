@@ -34,7 +34,7 @@ def rate_limiter(bucket: str, max_requests: int, window_seconds: int):
     """FastAPI dependency: caps requests per client IP within a rolling window."""
 
     def dependency(request: Request) -> None:
-        key = f"kangen:ratelimit:{bucket}:{_client_ip(request)}"
+        key = f"kanzen:ratelimit:{bucket}:{_client_ip(request)}"
 
         if _redis is not None:
             count = _redis.incr(key)

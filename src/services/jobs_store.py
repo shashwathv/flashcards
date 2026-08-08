@@ -6,7 +6,7 @@ from typing import Optional
 logger = logging.getLogger(__name__)
 
 JOB_TTL = 60 * 60  
-_KEY_PREFIX = "kangen:job:"
+_KEY_PREFIX = "kanzen:job:"
 
 
 class JobStore:

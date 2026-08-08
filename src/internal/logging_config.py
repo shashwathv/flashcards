@@ -20,7 +20,7 @@ class JobIdFilter(logging.Filter):
 
 def setup_logging(level: int = logging.INFO, log_dir: str = "logs") -> None:
     root = logging.getLogger()
-    if getattr(root, "_kangen_configured", False):
+    if getattr(root, "_kanzen_configured", False):
         return
 
     job_filter = JobIdFilter()
@@ -34,7 +34,7 @@ def setup_logging(level: int = logging.INFO, log_dir: str = "logs") -> None:
     log_path = Path(log_dir)
     log_path.mkdir(parents=True, exist_ok=True)
     file_handler = RotatingFileHandler(
-        log_path / "kangen.log",
+        log_path / "kanzen.log",
         maxBytes=5 * 1024 * 1024,   # 5 MB per file
         backupCount=5,              # keep 5 old files
         encoding="utf-8",
@@ -52,7 +52,7 @@ def setup_logging(level: int = logging.INFO, log_dir: str = "logs") -> None:
     logging.getLogger("boto3").setLevel(logging.WARNING)
     logging.getLogger("urllib3").setLevel(logging.WARNING)
 
-    root._kangen_configured = True
+    root._kanzen_configured = True
 
 
 def set_job_id(job_id: str):
