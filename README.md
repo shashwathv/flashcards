@@ -14,7 +14,7 @@ Built with multimodal AI, dictionary-backed validation, and a production-ready A
 
 - 📸 Extract kanji directly from study sheets and textbook pages
 - 👁️ Multimodal page understanding using Gemini 2.5 Flash
-- 🛡️ Reading validation with SudachiPy to reduce hallucinations
+- 🛡️ Reading validation against KanjiDic2 (via `jamdict`) to reduce hallucinations
 - 📇 Automatic Anki deck generation (`.apkg`)
 - ⚡ Command-line interface for local use
 - 🌐 FastAPI backend for web integrations
@@ -63,7 +63,7 @@ Instead of spending time copying kanji, readings, and meanings into Anki, KanGen
       ↓
 📋 Structured JSON Extraction
       ↓
-🛡️ SudachiPy Validation
+🛡️ KanjiDic2 Validation
       ↓
 📇 genanki Deck Generation
       ↓
@@ -110,7 +110,7 @@ The output is structured JSON rather than raw text.
 
 Multimodal models are powerful but not infallible.
 
-To reduce incorrect readings, KanGen validates extracted readings against SudachiPy.
+To reduce incorrect readings, KanGen validates extracted readings against KanjiDic2 (via the `jamdict` library), correcting on-yomi/kun-yomi that don't match a known reading for the kanji.
 
 This creates a hybrid workflow:
 
@@ -142,7 +142,7 @@ Generated decks are compatible with:
 | Layer | Technology |
 |---------|------------|
 | Vision Engine | Gemini 2.5 Flash |
-| Validation | SudachiPy |
+| Validation | KanjiDic2 (`jamdict`) |
 | CLI | Click |
 | REST API | FastAPI + Uvicorn |
 | Cloud Storage | AWS S3 (Boto3) |
@@ -367,7 +367,7 @@ File → Import → Select .apkg
 - Gemini 2.5 Flash extraction
 - Structured JSON output
 - On-yomi / Kun-yomi separation
-- SudachiPy validation
+- KanjiDic2 (`jamdict`) validation
 - genanki integration
 - FastAPI backend
 - AWS S3 delivery
