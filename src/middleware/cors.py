@@ -5,7 +5,10 @@ def add_cors(app):
     ENV = os.getenv("ENV", "development")
 
     if ENV == "production":
-        origins = [os.getenv("FRONTEND_URL", "https://yourfrontend.com")]
+        frontend_url = os.getenv("FRONTEND_URL", "")
+        if not frontend_url:
+            raise RuntimeError("FRONTEND_URL must be set when ENV=production")
+        origins = [frontend_url]
     else:
         origins = ["*"]
 
